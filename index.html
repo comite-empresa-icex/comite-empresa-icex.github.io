@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Cuántas horas hemos perdido?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #F5B301;
+      --ink: #3E4B4D;
+      --muted: #4A585A;
+      --line: #CFCFCF;
+      --box-bg: #ECECEC;
+      --bg: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(20px, 4vh, 40px) clamp(16px, 5vw, 40px);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 6.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: clamp(14px, 2.5vh, 20px) auto 0;
+      max-width: 47ch;
+      font-size: clamp(0.9rem, 2.6vw, 1.1rem);
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    /* ---- Counter ---- */
+    .counter-wrap {
+      margin: clamp(26px, 4.5vh, 42px) 0;
+    }
+
+    .rule {
+      height: 3px;
+      border-radius: 4px;
+      background: var(--line);
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .counter {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: clamp(8px, 2.4vw, 16px);
+      padding: clamp(18px, 3vh, 28px) 0;
+      color: var(--gold);
+      line-height: 0.9;
+    }
+
+    .num-group {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .num {
+      font-size: clamp(3.6rem, 17vw, 6.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .unit {
+      font-size: clamp(0.85rem, 3vw, 1.3rem);
+      font-weight: 500;
+      padding-bottom: clamp(0.5rem, 2.2vw, 1rem);
+    }
+
+    .colon {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(8px, 2.6vw, 14px);
+      padding-bottom: clamp(1rem, 4.5vw, 1.9rem);
+    }
+
+    .dot {
+      width: clamp(9px, 2.5vw, 14px);
+      height: clamp(9px, 2.5vw, 14px);
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    /* ---- Info box ---- */
+    .info {
+      display: flex;
+      gap: 14px;
+      text-align: left;
+      background: var(--box-bg);
+      border-radius: 8px;
+      padding: clamp(18px, 3vw, 22px) clamp(18px, 4vw, 24px);
+    }
+
+    .info-icon {
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      margin-top: 2px;
+      border: 2.5px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1rem;
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    .info p {
+      font-size: clamp(0.85rem, 2.4vw, 1rem);
+      line-height: 1.5;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>¿Cuántas horas<br />hemos perdido?</h1>
+
+    <p class="subtitle">
+      Este es un contador dinámico que irá sumando diariamente el tiempo extra
+      realizado si hubiéramos adoptado la medida en la fecha de su publicación
+    </p>
+
+    <div class="counter-wrap">
+      <div class="rule"></div>
+      <div class="counter" role="timer" aria-live="polite" aria-label="Horas perdidas">
+        <div class="num-group">
+          <span class="num" id="hours">0</span><span class="unit">h</span>
+        </div>
+        <div class="colon"><span class="dot"></span><span class="dot"></span></div>
+        <div class="num-group">
+          <span class="num" id="mins">00</span><span class="unit">min</span>
+        </div>
+      </div>
+      <div class="rule"></div>
+    </div>
+
+    <div class="info">
+      <div class="info-icon" aria-hidden="true">i</div>
+      <p>
+        El pasado 14 de abril la Secretaría de Estado de Función Pública fijó en
+        35 horas semanales la jornada laboral de los empleados públicos. En ICEX
+        la ausencia de una negociación efectiva por parte de sus gestores está
+        bloqueando su implantación. Este bloqueo no hace más que sumar horas
+        semanales que podrían haberse evitado y que una vez aprobada la
+        resolución no se devolverán.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    // ---------------------------------------------------------------
+    //  CONFIGURACIÓN
+    //  Fecha desde la que empieza a contar (año, mes[0-11], día).
+    //  Mes 3 = abril. Cambia aquí si necesitas otro año.
+    // ---------------------------------------------------------------
+    const FECHA_INICIO = new Date(2026, 3, 16); // 16 de abril de 2026
+    const HORA_SUMA    = 17;   // a las 17:00 de cada día laborable
+    const MIN_POR_DIA  = 30;   // se suman 30 min por día laborable
+
+    // Cuenta cuántos "cierres de las 17:00" en días laborables (L-V)
+    // han ocurrido ya entre la fecha de inicio y el momento actual.
+    function contarIncrementos(ahora) {
+      let count = 0;
+      const dia = new Date(FECHA_INICIO.getFullYear(), FECHA_INICIO.getMonth(), FECHA_INICIO.getDate());
+      while (true) {
+        // Momento del disparo: ese día a las 17:00
+        const disparo = new Date(dia.getFullYear(), dia.getMonth(), dia.getDate(), HORA_SUMA, 0, 0);
+        if (disparo > ahora) break;
+        const diaSemana = disparo.getDay(); // 0=domingo ... 6=sábado
+        if (diaSemana >= 1 && diaSemana <= 5) count++; // solo lunes a viernes
+        dia.setDate(dia.getDate() + 1);
+      }
+      return count;
+    }
+
+    function actualizar() {
+      const ahora = new Date();
+      const totalMin = contarIncrementos(ahora) * MIN_POR_DIA;
+      const horas = Math.floor(totalMin / 60);
+      const minutos = totalMin % 60;
+      document.getElementById('hours').textContent = horas;
+      document.getElementById('mins').textContent = String(minutos).padStart(2, '0');
+    }
+
+    actualizar();
+    setInterval(actualizar, 1000); // se recalcula cada segundo (salta a las 17:00 L-V)
+  </script>
+</body>
+</html>
